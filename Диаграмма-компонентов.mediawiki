@@ -1,0 +1,67 @@
+@startuml
+title Диаграмма компонентов
+
+[RecommendationsController]
+
+[RecommendationService]
+
+[RecommendationListDto]
+
+[RecommendationDto]
+
+[InvestRuleSetService]
+[SimpleCreditRuleSetService]
+[TopSavingRuleSetService]
+
+[DebitSpendOverHundredThousandRuleService]
+[DebitTopUpGreaterThanSpendRuleService]
+[HasDebitProductRuleService]
+[HasNoCreditProductRuleService]
+[HasNoInvestProductRuleService]
+[SavingTopUpOverThousandRuleService]
+[TopUpOverFiftyThousandRuleService]
+
+interface RecommendationRuleSetService
+interface RuleService
+
+[RecommendationsRepository]
+
+database "PostgreSQL" {
+    [transaction]
+}
+
+
+"Запрос на вход (HTTP)" --> [RecommendationsController]
+[RecommendationsController]--> [RecommendationService] : getRecommendations
+[RecommendationService] --> [RecommendationListDto] : recommendations
+[RecommendationListDto] --> [RecommendationDto] : recommendations
+[RecommendationService] --> RecommendationRuleSetService : ruleSets
+RecommendationRuleSetService --> [RecommendationDto] : applyRule
+
+[RecommendationDto] --> [InvestRuleSetService] : @AllArgsConstructor
+[RecommendationDto] --> [SimpleCreditRuleSetService] : @AllArgsConstructor
+[RecommendationDto] --> [TopSavingRuleSetService] : @AllArgsConstructor
+
+[InvestRuleSetService] --> RuleService : rules
+[SimpleCreditRuleSetService] --> RuleService : rules
+[TopSavingRuleSetService] --> RuleService : rules
+
+RuleService --> [DebitSpendOverHundredThousandRuleService] : applyRule
+RuleService --> [DebitTopUpGreaterThanSpendRuleService] : applyRule
+RuleService --> [HasDebitProductRuleService] : applyRule
+RuleService --> [HasNoCreditProductRuleService] : applyRule
+RuleService --> [HasNoInvestProductRuleService] : applyRule
+RuleService --> [SavingTopUpOverThousandRuleService] : applyRule
+RuleService --> [TopUpOverFiftyThousandRuleService] : applyRule
+
+[DebitSpendOverHundredThousandRuleService] --> [RecommendationsRepository] : repository
+[DebitTopUpGreaterThanSpendRuleService] --> [RecommendationsRepository] : repository
+[HasDebitProductRuleService] --> [RecommendationsRepository] : repository
+[HasNoCreditProductRuleService] --> [RecommendationsRepository] : repository
+[HasNoInvestProductRuleService] --> [RecommendationsRepository] : repository
+[SavingTopUpOverThousandRuleService] --> [RecommendationsRepository] : repository
+[TopUpOverFiftyThousandRuleService] --> [RecommendationsRepository] : repository
+
+[RecommendationsRepository] -> [transaction]
+
+@enduml
