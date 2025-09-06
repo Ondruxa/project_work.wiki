@@ -64,4 +64,28 @@ RuleService --> [TopUpOverFiftyThousandRuleService] : applyRule
 
 [RecommendationsRepository] -> [transaction]
 
+[DynamicRuleController]
+[DynamicRuleRequest]
+[RuleConditionDto]
+[DynamicRuleListResponse]
+[DynamicRuleDto]
+[DynamicRuleServiceImpl]
+[DynamicRule]
+[RuleCondition]
+[RuleConditionArgument]
+interface DynamicRuleRepository
+interface DynamicRuleService
+"Запрос на вход (HTTP)" --> [DynamicRuleController]
+[DynamicRuleController] --> DynamicRuleService
+DynamicRuleService --> [DynamicRuleServiceImpl]
+[DynamicRuleDto] --> [DynamicRuleRequest]
+[DynamicRuleRequest] --> [RuleConditionDto]
+[DynamicRuleServiceImpl] -> [DynamicRuleListResponse]
+[DynamicRuleServiceImpl] -> [DynamicRuleDto]
+[DynamicRuleListResponse] --> [DynamicRuleDto]
+[DynamicRuleDto] --> [DynamicRule]
+[DynamicRule] --> [RuleCondition]
+[RuleCondition] --> [RuleConditionArgument]
+[DynamicRuleServiceImpl] --> [DynamicRuleRepository]
+DynamicRuleRepository --> [transaction]
 @enduml
