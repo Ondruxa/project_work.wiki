@@ -30,6 +30,10 @@ database "PostgreSQL" {
     [transaction]
 }
 
+database "PostgreSQL" {
+[bank_recommendations]
+}
+
 
 "Запрос на вход (HTTP)" --> [RecommendationsController]
 [RecommendationsController]--> [RecommendationService] : getRecommendations
@@ -75,6 +79,7 @@ RuleService --> [TopUpOverFiftyThousandRuleService] : applyRule
 [RuleConditionArgument]
 interface DynamicRuleRepository
 interface DynamicRuleService
+
 "Запрос на вход (HTTP)" --> [DynamicRuleController]
 [DynamicRuleController] --> DynamicRuleService
 DynamicRuleService --> [DynamicRuleServiceImpl]
@@ -87,5 +92,28 @@ DynamicRuleService --> [DynamicRuleServiceImpl]
 [DynamicRule] --> [RuleCondition]
 [RuleCondition] --> [RuleConditionArgument]
 [DynamicRuleServiceImpl] --> [DynamicRuleRepository]
-DynamicRuleRepository --> [transaction]
+DynamicRuleRepository --> [bank_recommendations]
+
+[ManagementController]
+[RecommendationsRepository]
+
+"Запрос на вход (HTTP)" --> [ManagementController]
+[ManagementController] --> [RecommendationsRepository]
+
+[RuleStatsController]
+interface RuleStatsService
+[RuleStatsItemDto]
+[RuleStatsServiceImpl]
+[RuleStatsRepository]
+[RuleStatsSql]
+
+"Запрос на вход (HTTP)" --> [RuleStatsController]
+[RuleStatsController] --> RuleStatsService
+[RuleStatsController] --> [RuleStatsItemDto]
+RuleStatsService --> [RuleStatsItemDto]
+[RuleStatsItemDto] --> [RuleStatsServiceImpl]
+[RuleStatsServiceImpl] --> [RuleStatsRepository]
+[RuleStatsRepository] --> [RuleStatsSql]
+[RuleStatsSql] --> [bank_recommendations]
+
 @enduml
